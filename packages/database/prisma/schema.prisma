@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ExtractionStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  OCR_REQUIRED
+}
+
+model Project {
+  id               String     @id @default(cuid())
+  name             String
+  problemStatement String?
+  primaryUsers     String?
+  successGoals     String?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+  documents        Document[]
+
+  @@map("projects")
+}
+
+model Document {
+  id               String           @id @default(cuid())
+  projectId        String
+  project          Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  fileName         String
+  mimeType         String
+  extractionStatus ExtractionStatus @default(PENDING)
+  extractedText    String?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([projectId])
+  @@map("documents")
+}
