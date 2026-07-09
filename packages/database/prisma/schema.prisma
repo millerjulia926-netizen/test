@@ -14,15 +14,24 @@ enum ExtractionStatus {
   OCR_REQUIRED
 }
 
+enum RequirementOrigin {
+  MANUAL
+  PARSED
+}
+
 model Project {
-  id               String     @id @default(cuid())
+  id               String      @id @default(cuid())
   name             String
   problemStatement String?
   primaryUsers     String?
   successGoals     String?
-  createdAt        DateTime   @default(now())
-  updatedAt        DateTime   @updatedAt
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
   documents        Document[]
+  features         Feature[]
+  personas         Persona[]
+  metrics          Metric[]
+  scopeItems       ScopeItem[]
 
   @@map("projects")
 }
@@ -37,7 +46,97 @@ model Document {
   extractedText    String?
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
+  requirements     Requirement[]
 
   @@index([projectId])
   @@map("documents")
+}
+
+model Feature {
+  id           String        @id @default(cuid())
+  projectId    String
+  project      Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title        String
+  description  String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  requirements Requirement[]
+
+  @@index([projectId])
+  @@map("features")
+}
+
+model Requirement {
+  id                 String                @id @default(cuid())
+  featureId          String
+  feature            Feature               @relation(fields: [featureId], references: [id], onDelete: Cascade)
+  title              String
+  userStory          String
+  origin             RequirementOrigin     @default(MANUAL)
+  sourceDocumentId   String?
+  sourceDocument     Document?             @relation(fields: [sourceDocumentId], references: [id], onDelete: SetNull)
+  sourceLocation     String?
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+  acceptanceCriteria AcceptanceCriterion[]
+
+  @@index([featureId])
+  @@index([sourceDocumentId])
+  @@map("requirements")
+}
+
+model AcceptanceCriterion {
+  id            String      @id @default(cuid())
+  requirementId String
+  requirement   Requirement @relation(fields: [requirementId], references: [id], onDelete: Cascade)
+  description   String
+  sortOrder     Int         @default(0)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([requirementId])
+  @@map("acceptance_criteria")
+}
+
+model Persona {
+  id          String   @id @default(cuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  goals       String?
+  painPoints  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([projectId])
+  @@map("personas")
+}
+
+model Metric {
+  id          String   @id @default(cuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  target      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([projectId])
+  @@map("metrics")
+}
+
+model ScopeItem {
+  id          String   @id @default(cuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  inScope     Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([projectId])
+  @@map("scope_items")
 }
