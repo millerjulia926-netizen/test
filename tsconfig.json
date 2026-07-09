@@ -5,6 +5,7 @@
     { "path": "./packages/database" },
     { "path": "./packages/auth" },
     { "path": "./packages/api-client" },
+    { "path": "./packages/ingest" },
     { "path": "./apps/web" }
   ]
 }
