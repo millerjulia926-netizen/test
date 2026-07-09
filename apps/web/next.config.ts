@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  transpilePackages: ['@test/shared'],
+  transpilePackages: ['@test/shared', '@test/auth', '@test/api-client', '@test/database'],
 };
 
 export default nextConfig;

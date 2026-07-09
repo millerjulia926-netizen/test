@@ -10,6 +10,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@test/api-client": "*",
+    "@test/auth": "*",
+    "@test/database": "*",
     "@test/shared": "*",
     "next": "^15.3.3",
     "react": "^19.1.0",

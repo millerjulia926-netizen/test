@@ -11,12 +11,7 @@ export type {
   CreateRequirementInput,
   CreateScopeItemInput,
 } from './models';
-export {
-  ExtractionStatus,
-  Prisma,
-  PrismaClient,
-  RequirementOrigin,
-} from '@prisma/client';
+export { ExtractionStatus, Prisma, PrismaClient, RequirementOrigin } from '@prisma/client';
 export type {
   AcceptanceCriterion,
   Document,
