@@ -2,9 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - wo/wo-01-initialize-repo-and-framework-scaffold
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - wo/wo-01-initialize-repo-and-framework-scaffold
 
 jobs:
   checks:
