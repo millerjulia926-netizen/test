@@ -15,11 +15,13 @@ Monorepo for uploading and parsing PRD documents to define product scope.
    npm ci
    ```
 
-2. Copy the environment template and adjust values as needed:
+2. Copy an environment profile to the repo root:
 
    ```bash
-   cp .env.example .env.local
+   cp config/env.development.example .env.local
    ```
+
+   Staging and production templates live in `config/` and should be loaded from your deployment platform's secret store — never commit real secrets.
 
 3. Start the web app:
 
@@ -31,10 +33,11 @@ Monorepo for uploading and parsing PRD documents to define product scope.
 
 ## Workspace layout
 
-| Path              | Purpose                                         |
-| ----------------- | ----------------------------------------------- |
-| `apps/web`        | Next.js application                             |
-| `packages/shared` | Shared types, env helpers, and auth scaffolding |
+| Path              | Purpose                                          |
+| ----------------- | ------------------------------------------------ |
+| `apps/web`        | Next.js application                              |
+| `packages/shared` | Shared types, env helpers, and auth scaffolding  |
+| `config/`         | Environment profile templates for dev/stage/prod |
 
 ## Scripts
 
@@ -50,9 +53,11 @@ Monorepo for uploading and parsing PRD documents to define product scope.
 
 ## Environment variables
 
-| Variable         | Required   | Description                           |
-| ---------------- | ---------- | ------------------------------------- |
-| `SESSION_SECRET` | Production | Secret used to sign session cookies   |
-| `DATABASE_URL`   | Later WOs  | Postgres connection string for Prisma |
+| Variable         | Required                  | Description                                      |
+| ---------------- | ------------------------- | ------------------------------------------------ |
+| `APP_ENV`        | Recommended               | Active profile: development, staging, production |
+| `SESSION_SECRET` | Staging & production      | Secret used to sign session cookies              |
+| `DATABASE_URL`   | Staging & production      | Postgres connection string for Prisma            |
+| `PORT`           | Optional (default `3000`) | HTTP port for the web app                        |
 
-See `.env.example` for local defaults.
+See `config/env.*.example` for profile-specific templates and `.env.example` for a quick local start.
