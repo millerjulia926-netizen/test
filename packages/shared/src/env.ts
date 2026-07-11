@@ -1,22 +1,11 @@
-export type AppEnv = {
-  nodeEnv: string;
-  sessionSecret: string;
-};
+export {
+  ConfigError,
+  getAppEnv,
+  getSessionSecret,
+  loadConfig,
+  parseAppEnvironment,
+} from './config';
+export type { AppConfig, AppEnvironment } from './config';
 
-export function getSessionSecret(): string {
-  const secret = process.env.SESSION_SECRET;
-  if (!secret) {
-    if (process.env.NODE_ENV === 'production') {
-      throw new Error('SESSION_SECRET must be set in production');
-    }
-    return 'dev-session-secret-change-me';
-  }
-  return secret;
-}
-
-export function getAppEnv(): AppEnv {
-  return {
-    nodeEnv: process.env.NODE_ENV ?? 'development',
-    sessionSecret: getSessionSecret(),
-  };
-}
+// Backward-compatible alias used by earlier scaffolding.
+export type AppEnv = import('./config').AppConfig;

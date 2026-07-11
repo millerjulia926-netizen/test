@@ -7,6 +7,9 @@ export function greet(name: string): string {
 export { getAppEnv, getSessionSecret } from './env';
 export type { AppEnv } from './env';
 
+export { ConfigError, loadConfig, parseAppEnvironment } from './config';
+export type { AppConfig, AppEnvironment } from './config';
+
 export {
   LOGIN_LOCKOUT_MINUTES,
   MAX_LOGIN_ATTEMPTS,

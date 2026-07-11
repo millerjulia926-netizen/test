@@ -9,32 +9,45 @@ describe('env', () => {
   });
 
   it('returns a dev session secret when unset outside production', () => {
-    delete process.env.SESSION_SECRET;
-    process.env.NODE_ENV = 'development';
-
-    expect(getSessionSecret()).toBe('dev-session-secret-change-me');
+    expect(
+      getSessionSecret({
+        APP_ENV: 'development',
+        NODE_ENV: 'development',
+      }),
+    ).toBe('dev-session-secret-change-me');
   });
 
   it('uses SESSION_SECRET when provided', () => {
-    process.env.SESSION_SECRET = 'test-secret';
-
-    expect(getSessionSecret()).toBe('test-secret');
+    expect(
+      getSessionSecret({
+        APP_ENV: 'development',
+        SESSION_SECRET: 'test-secret',
+      }),
+    ).toBe('test-secret');
   });
 
   it('throws in production when SESSION_SECRET is missing', () => {
-    delete process.env.SESSION_SECRET;
-    process.env.NODE_ENV = 'production';
-
-    expect(() => getSessionSecret()).toThrow('SESSION_SECRET must be set in production');
+    expect(() =>
+      getSessionSecret({
+        APP_ENV: 'production',
+        NODE_ENV: 'production',
+      }),
+    ).toThrow('SESSION_SECRET is required in staging and production');
   });
 
   it('builds the application environment snapshot', () => {
-    process.env.SESSION_SECRET = 'test-secret';
-    process.env.NODE_ENV = 'test';
-
-    expect(getAppEnv()).toEqual({
+    expect(
+      getAppEnv({
+        APP_ENV: 'test',
+        NODE_ENV: 'test',
+        SESSION_SECRET: 'test-secret',
+      }),
+    ).toEqual({
+      appEnv: 'test',
       nodeEnv: 'test',
       sessionSecret: 'test-secret',
+      databaseUrl: undefined,
+      port: 3000,
     });
   });
 });
