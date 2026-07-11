@@ -47,6 +47,15 @@ Monorepo for uploading and parsing PRD documents to define product scope.
 | `npm run format`       | Format files with Prettier            |
 | `npm run format:check` | Verify formatting                     |
 | `npm test`             | Run Vitest unit tests                 |
+| `npm run check`        | Run the full CI check suite locally   |
+
+## Repository conventions
+
+- **Node.js 22+** — pinned via `.nvmrc`; run `nvm use` after cloning.
+- **npm workspaces** — `apps/*` for deployable apps, `packages/*` for shared libraries.
+- **Formatting** — Prettier with `.editorconfig` for editor consistency.
+- **Linting** — ESLint flat config at the repo root.
+- **CI** — GitHub Actions runs typecheck, lint, format check, test, and build on every PR.
 
 ## Environment variables
 
