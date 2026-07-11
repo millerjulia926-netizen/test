@@ -38,6 +38,7 @@ Monorepo for uploading and parsing PRD documents to define product scope.
 | `apps/web`          | Next.js application                             |
 | `packages/shared`   | Shared types, env helpers, and auth scaffolding |
 | `packages/database` | Prisma schema, migrations, and database client  |
+| `packages/auth`     | Session tokens, password hashing, and API guards |
 
 ## Scripts
 

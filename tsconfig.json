@@ -3,6 +3,7 @@
   "references": [
     { "path": "./packages/shared" },
     { "path": "./packages/database" },
+    { "path": "./packages/auth" },
     { "path": "./apps/web" }
   ]
 }

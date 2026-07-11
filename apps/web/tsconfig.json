@@ -29,6 +29,12 @@
   "references": [
     {
       "path": "../../packages/shared"
+    },
+    {
+      "path": "../../packages/auth"
+    },
+    {
+      "path": "../../packages/database"
     }
   ]
 }
